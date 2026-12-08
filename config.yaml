@@ -1,0 +1,85 @@
+# P5 - AI indoor positioning for IoT tags in a (fictional) warehouse digital twin
+# All values are simulation assumptions. Change them here, never in code.
+
+seed: 11
+
+building:
+  name: "Fictional 120 x 60 m logistics warehouse (Otay Mesa-style industrial park, San Diego)"
+  length_m: 120.0          # x
+  width_m: 60.0            # y
+  height_m: 12.0
+  wall_thickness_m: 0.25
+  dock_doors: {count: 8, width_m: 3.0, height_m: 3.6, x0_m: 30.0, pitch_m: 9.0}   # south wall (y = 0)
+  office: {x0: 0.0, x1: 16.0, y0: 46.0, y1: 60.0, height_m: 3.2}                # glass office block, NW corner
+
+racks:
+  x0_m: 22.0               # rack rows run along x
+  x1_m: 112.0
+  first_pair_y_m: 8.0      # y of the first back-to-back pair (front face of the first row)
+  row_depth_m: 1.1
+  flue_m: 0.2              # gap between back-to-back rows
+  aisle_m: 3.5
+  pairs: 6                 # day 0; day 2 adds one more pair
+  bay_length_m: 2.7        # 2 pallets per bay per level
+  levels_z_m: [0.0, 2.0, 4.0, 6.0, 8.0]
+  upright_height_m: 10.0
+  upright_size_m: 0.1
+  beam_height_m: 0.12
+
+pallets:
+  base: {x: 1.2, y: 1.0, z: 0.15}
+  load: {x: 1.1, y: 0.95, z: 1.4}
+  occupancy: 0.85
+  load_mix: {cardboard: 0.6, metal: 0.25, liquid: 0.15}
+
+forklifts: {count: 5, size_m: [2.6, 1.2, 2.2]}
+
+layouts:
+  # cumulative: each day starts from the previous one
+  day0: {}
+  day1: {move_fraction: 0.30}           # 30% of slots re-drawn (moved / emptied / new load type)
+  day2: {extra_pairs: 1}                # one extra back-to-back rack pair (new aisle)
+  day3: {forklifts: true}               # forklifts / AMRs parked in aisles
+
+materials:
+  # ITU-R P.2040 materials are built into Sionna; custom ones below are APPROXIMATIONS (see README)
+  concrete: {itu: "concrete", thickness_m: 0.25}
+  metal: {itu: "metal", thickness_m: 0.01}
+  wood: {itu: "wood", thickness_m: 0.15}
+  glass: {itu: "glass", thickness_m: 0.01}
+  cardboard: {relative_permittivity: 2.0, conductivity: 0.02, thickness_m: 0.5}   # dry goods in corrugated board, bulk
+  liquid: {relative_permittivity: 30.0, conductivity: 2.0, thickness_m: 0.5}      # pallet of bottled drinks, bulk
+
+radio:
+  frequency_hz: 3700000000.0
+  bandwidth_hz: 100000000.0
+  num_subcarriers: 128      # kept for the dataset (every ~0.78 MHz across the band)
+  tx_power_dbm: 23.0        # tag uplink sounding (SRS-like)
+  noise_figure_db: 7.0
+  snr_jitter_db: 3.0
+  ap_height_m: 11.0
+  ap_array: {rows: 4, cols: 4, pattern: "tr38901"}
+  ap_grid: {x: [15.0, 45.0, 75.0, 105.0], y: [18.05, 41.65]}   # y = centre lines of aisles 2 and 6
+
+impairments:
+  ap_clock_offset_ns_std: 2.0
+  tag_clock_offset: "unknown"   # removed by using ToA differences (TDoA) / relative delays
+  chest_error_db: 20.0          # channel-estimate SNR cap (estimation error floor)
+
+ray_tracing:
+  max_depth: 4
+  samples_per_src: 1000000
+  diffraction: true
+  refraction: true
+  batch_rx: 512
+
+tags:
+  floor_grid_m: 1.0
+  floor_z_m: 0.3
+  face_offset_m: 0.05          # tag sits this far outside the load face
+  back_face_fraction: 0.3      # share of rack tags on the flue side (deep NLOS)
+
+validate:                        # brief, step "validate small first"
+  aisle_index: 2
+  aps: [1, 2]                    # indices into the AP grid list (row-major)
+  num_tags: 500

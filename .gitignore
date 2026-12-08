@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+# large generated data (regenerate with the scripts)
+*.npz
+*.pt
+01_cad/stl/
+02_scene/day*/
+# video working files (keep the final mp4)
+10_video/renders/
+10_video/renders_real/
+10_video/out/
+10_video/out_real/
+10_video/_card.png
+*.blend
+*.blend1
+# licensed tool files
+*.aedt
+*.aedtresults/
+*.sldprt
+*.sldasm
+# logs (contain local paths)
+*.log
+10_video/p5_new.mp4

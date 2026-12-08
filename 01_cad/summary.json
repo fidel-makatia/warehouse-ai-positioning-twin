@@ -1,0 +1,88 @@
+{
+  "day0": {
+    "pairs": 6,
+    "slots": 3960,
+    "pallets": 3416,
+    "loads": {
+      "cardboard": 2049,
+      "metal": 856,
+      "liquid": 511
+    },
+    "forklifts": 0,
+    "triangles": {
+      "concrete": 264,
+      "metal": 21324,
+      "wood": 40992,
+      "glass": 24,
+      "cardboard": 24588,
+      "liquid": 6132
+    },
+    "triangles_total": 93324
+  },
+  "day1": {
+    "pairs": 6,
+    "slots": 3960,
+    "pallets": 3383,
+    "loads": {
+      "cardboard": 2038,
+      "metal": 833,
+      "liquid": 512
+    },
+    "forklifts": 0,
+    "triangles": {
+      "concrete": 264,
+      "metal": 21048,
+      "wood": 40596,
+      "glass": 24,
+      "cardboard": 24456,
+      "liquid": 6144
+    },
+    "triangles_total": 92532
+  },
+  "day2": {
+    "pairs": 7,
+    "slots": 4620,
+    "pallets": 3935,
+    "loads": {
+      "cardboard": 2374,
+      "metal": 967,
+      "liquid": 594
+    },
+    "forklifts": 0,
+    "triangles": {
+      "concrete": 264,
+      "metal": 24480,
+      "wood": 47220,
+      "glass": 24,
+      "cardboard": 28488,
+      "liquid": 7128
+    },
+    "triangles_total": 107604
+  },
+  "day3": {
+    "pairs": 7,
+    "slots": 4620,
+    "pallets": 3935,
+    "loads": {
+      "cardboard": 2374,
+      "metal": 967,
+      "liquid": 594
+    },
+    "forklifts": 5,
+    "triangles": {
+      "concrete": 264,
+      "metal": 24540,
+      "wood": 47220,
+      "glass": 24,
+      "cardboard": 28488,
+      "liquid": 7128
+    },
+    "triangles_total": 107664
+  },
+  "tags": {
+    "total": 8846,
+    "floor": 4886,
+    "rack_front": 2752,
+    "rack_flue": 1208
+  }
+}
