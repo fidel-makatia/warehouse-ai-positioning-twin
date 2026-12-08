@@ -169,7 +169,7 @@ def drift_card():
             ax.text(x[i] + (j - 1) * 0.27, vv + 0.15, f"{vv:.1f}", ha="center", fontsize=17, fontweight="bold")
     d0 = RA["day0"]["ai_direct"]["all"]["h_p90"]
     ax.axhline(d0, color="#19a046", ls="--", lw=2.5)
-    ax.text(-0.42, d0 + 0.25, f"AI on day 0: {d0:.1f} m", color="#19a046", fontsize=17, ha="left")
+    ax.text(2.55, d0 + 0.95, f"AI on day 0: {d0:.1f} m (dashed line)", color="#19a046", fontsize=17, ha="right")
     ax.set_xticks(x, lab, fontsize=20)
     ax.set_ylabel("AI worst-10 % error (m)", fontsize=19)
     ax.tick_params(axis="y", labelsize=16)
